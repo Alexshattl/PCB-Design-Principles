@@ -240,12 +240,6 @@ GOOD BAD<br>100 nF on every VDD pin, right at the pin decoupling cap far from th
 - **Precision resistors:** keep them away from heat sources and use the same orientation for matched pairs. 
 
 
-
-<!-- Start of picture text -->
-GOOD: Kelvin sense BAD: sense off the power path<br>load current (wide copper) load current (wide copper)<br>wide copper pad SHUNT wide copper pad wide copper pad SHUNT wide copper pad<br>thin sense pair, taken right at the sense taken far from the shunt<br>tight, side by side resistor terminals<br>adds copper and<br>pad voltage drop<br>AMP AMP<br>big loop picks up noise<br><!-- End of picture text -->
-
-**_Figure 3._** _Current-sense shunt: take the sense pair as a Kelvin connection at the resistor terminals (left), not from the power copper (right)._ 
-
 ## **4. Coils, Inductors and Ferrite Beads** 
 
 - **Power inductors (buck/boost):** place them immediately next to the switch-node (SW) pin of the regulator. The SW copper must be as short and small as possible, since it carries large voltage swings and radiates noise, but wide enough for the current. 
@@ -266,23 +260,12 @@ in a large loop produce voltage spikes and EMI, so place these parts tightly tog
 
 
 
-<!-- Start of picture text -->
-keep as small as possible<br>HOT LOOP<br>SW node: short, compact<br>VIN<br>VOUT<br>VIN SW to load<br>BUCK IC<br>no sensitive signals<br>GND GNDFB under or near L<br>GND<br>sense VOUT at Cout<br>FB divider close to the FB pin, R1<br>away from L and the SW node<br>(high-impedance, noise-sensitive)<br>R2<br>Layer 2: unbroken GND plane directly under everything shown<br><!-- End of picture text -->
-
-**_Figure 4._** _Buck converter placement: tiny input-capacitor hot loop, compact switch node, inductor kept clear of sensitive signals, and the feedback divider near the FB pin._ 
-
 ## **5. Communication Ports and Connectors** 
 
 General rule: place the connector at the board edge, then add **protection first** (ESD diode or TVS, right next to the connector), then **filtering** (resistors, ferrite bead, common-mode choke), and only then the IC. This way the energy of an electrostatic discharge never travels across the board. 
 
-|**Port**|**Placement and routing**|
-|---|---|
 |USB|TVS diode next to the connector. 22–33 Ω series resistors if the chip requires them.<br>D+/D− as a 90 Ω differential pair, equal length, over solid ground, with no stubs and<br>minimal vias. Connect the shield to chassis ground (or to ground through a 1 MΩ<br>resistor in parallel with 4.7 nF).|
 
-
-
-|**Port**|**Placement and routing**|
-|---|---|
 |UART / RS-232|Keep traces short. For RS-232 place the level-shifter transceiver close to the<br>connector, with TVS protection, and keep the logic side short.|
 |RS-485|Transceiver near the connector; 120 Ω termination only at the two physical ends of<br>the bus; add bias resistors and TVS diodes; route A/B as a tightly coupled pair.|
 |CAN|Transceiver near the connector, 120 Ω termination (or split termination with two 60 Ω<br>and a capacitor), common-mode choke and TVS. Route CANH/CANL as a pair.|
@@ -293,10 +276,6 @@ General rule: place the connector at the board edge, then add **protection first
 |RF / antenna|50 Ω controlled-impedance trace, as short as possible, with a pi matching network<br>next to the antenna and a ground-via fence along the trace. Keep the antenna area<br>clear of copper.|
 
 
-
-
-
-<!-- Start of picture text -->
 BOARD EDGE<br>PROTECT first FILTER then the IC<br>2<br>ground vias along the pair<br>USB TVS 22–33 Ω MCU / PHY I<br>conn. I choke TRANSCEIVER<br>D+ / D- routed together, equal length, over solid GND<br>GND / chassis<br>ESD energy goes straight to ground at the connector,<br>it never travels across the board<br>Shield → chassis GND via 1 MΩ I 4.7 nF · keep TVS within a few mm of the connector pins<br><!-- End of picture text -->
 
 **_Figure 5._** _Port protection order: connector, then TVS diode, then filter, then the IC, with differential pairs_ 
