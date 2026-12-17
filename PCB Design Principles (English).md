@@ -108,21 +108,6 @@ A trace is not just a wire: it is a strip of copper with resistance, inductance,
 ## **1. Width for Current Capacity (IPC-2221)** 
 
 The standard IPC-2221 formula relates current to cross-section: I = k · ΔT^0.44 · A^0.725, where I is the current in amps, ΔT is the allowed temperature rise in °C, A is the crosssection in mil² (width × copper thickness) and k = 0.048 for outer layers or 0.024 for inner layers. Inner layers need roughly 2.5 to 3 times more width because the heat cannot escape into the air. Copper thickness is expressed in ounces per square foot: 1 oz ≈ 35 µm, 2 oz ≈ 70 µm. 
-
-Minimum trace width in mm for a 10 °C temperature rise: 
-
-|**Current**|**Outer layer, 1 oz**|**Outer layer, 2 oz**|**Inner layer, 1 oz**|
-|---|---|---|---|
-|0.5 A|0.12 mm|0.06 mm|0.30 mm|
-|1 A|0.30 mm|0.15 mm|0.78 mm|
-|2 A|0.78 mm|0.39 mm|2.0 mm|
-|3 A|1.4 mm|0.68 mm|3.6 mm|
-|5 A|2.8 mm|1.4 mm|7.2 mm|
-|10 A|7.2 mm|3.6 mm|18.7 mm|
-|15 A|12.6 mm|6.3 mm|32.7 mm|
-
-
-
 Practical advice: IPC-2221 is conservative, and the newer IPC-2152 gives more realistic results because it accounts for nearby planes and board thickness. Always add a safety margin of at least 30–50 %, design for the worst-case ambient temperature, and remember that a trace is only as strong as its narrowest point (a neck between two pads, a via, a pour constriction). 
 
 ## **2. Width for Voltage Drop** 
