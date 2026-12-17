@@ -6,8 +6,7 @@ Here is a detailed breakdown of each part:
 
 
 
-<!-- Start of picture text -->
-Prepreg<br>Top Layer Core<br>Midlayer 1 → Prepreg<br>Midlayer 2<br>Bottom Layer →<br><!-- End of picture text -->
+
 
 ## **<u>CONDUCTIVE COPPER LAYERS</u>** 
 
